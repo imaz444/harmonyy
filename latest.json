@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "versionName": "1.2.28",
+  "versionCode": 36,
+  "released": null,
+  "minSdk": 26,
+  "apk": {
+    "url": null,
+    "size": null,
+    "sha256": null
+  },
+  "notes": [
+    "Change the app icon to any Harmonyy cover, on dark, light or cream paper.",
+    "Four new widgets: record, clock and music, up next, and folder.",
+    "Optional always-on screen: the time and the current lyric line on a dim black page while music plays.",
+    "Favorite and shuffle buttons in Android's playback card."
+  ],
+  "page": "https://imaz444.github.io/harmonyy/"
+}

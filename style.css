@@ -1,0 +1,119 @@
+@font-face{font-family:Inter;src:url(fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url(fonts/jetbrains-mono.woff2) format("woff2");font-weight:100 800;font-display:swap}
+
+/* Light is the base. Dark follows the visitor's system, and also works without JavaScript. */
+:root{color-scheme:light;--bg:#f2f2f0;--surface:#fff;--ink:#101010;--muted:#5c5c5c;--line:#c9c9c6;--accent:#007a50;--on-accent:#fff;
+--band:#111;--band-ink:#f3efe4;--band-muted:#bdb8ad;--band-line:#4a4843;--band-accent:#00f5a0;--fibre:#8b8b87;
+--head:"JetBrains Mono",ui-monospace,Consolas,monospace;--body:Inter,system-ui,"Segoe UI",Roboto,sans-serif;
+--record:url(img/record-light.webp);--covers:url(img/covers-light.webp);--blend:multiply;--fix:brightness(1.1)}
+@media(prefers-color-scheme:dark){:root:not([data-theme]){color-scheme:dark;--bg:#111;--surface:#191919;--ink:#fff;--muted:#b5b5b5;--line:#4a4a4a;--accent:#00f5a0;--on-accent:#111;
+--band:#ece6d8;--band-ink:#111;--band-muted:#56514a;--band-line:#111;--band-accent:#00704a;--fibre:#8d877b;
+--record:url(img/record-dark.webp);--covers:url(img/covers-dark.webp);--blend:lighten;--fix:brightness(.82)}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#111;--surface:#191919;--ink:#fff;--muted:#b5b5b5;--line:#4a4a4a;--accent:#00f5a0;--on-accent:#111;
+--band:#ece6d8;--band-ink:#111;--band-muted:#56514a;--band-line:#111;--band-accent:#00704a;--fibre:#8d877b;
+--record:url(img/record-dark.webp);--covers:url(img/covers-dark.webp);--blend:lighten;--fix:brightness(.82)}
+:root[data-theme=punk]{--bg:#f1e9da;--surface:#f9f3e8;--ink:#111;--muted:#5a534a;--line:#a89e91;--accent:#c91d35;--on-accent:#fff;
+--band:#141211;--band-ink:#f1e9da;--band-muted:#bfb5a6;--band-line:#574f48;--band-accent:#ff6474;--fibre:#c91d35;--head:var(--body);
+--record:url(img/record-cream.webp);--covers:url(img/covers-cream.webp);--fix:brightness(1.22)}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 var(--body);overflow-wrap:break-word}
+h1,h2,h3{font-family:var(--head);line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(3rem,12vw,7rem);font-weight:800;letter-spacing:-.055em;line-height:.95}
+h2{font-size:clamp(1.65rem,4.6vw,2.6rem);font-weight:800;letter-spacing:-.035em;margin-bottom:1rem}
+h3{font-size:1.0625rem;font-weight:700;margin-bottom:.25rem}
+p{margin:0 0 1rem;max-width:62ch}
+a{color:var(--accent);text-underline-offset:.2em}
+img{display:block;max-width:100%;height:auto}
+ul,ol{margin:0 0 1rem;padding-left:1.35rem}
+li{margin-bottom:.5rem;max-width:60ch}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.band :focus-visible{outline-color:var(--band-accent)}
+.in{max-width:1160px;margin:0 auto;padding:0 20px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--bg);padding:12px 16px;z-index:9}
+.skip:focus{left:8px}
+.small{font-size:.9375rem;color:var(--muted)}
+section{padding:clamp(52px,8vw,104px) 0}
+
+/* Header and theme switch */
+.top{position:relative;z-index:2}
+.top .in{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px;padding-bottom:12px}
+.top img{width:44px;height:44px}
+.themes{display:none;border:1px solid var(--ink);margin:0;padding:0;background:var(--bg)}
+.js .themes{display:flex}
+.themes button{font:600 .875rem/1 var(--body);min-width:44px;min-height:44px;padding:0 13px;border:0;border-left:1px solid var(--ink);background:none;color:var(--ink);cursor:pointer}
+.themes button:first-child{border-left:0}
+.themes button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+
+/* Opening: the torn record runs off the page, the ticket lies on top of it */
+.open{position:relative;overflow:hidden;background:var(--bg);margin-top:-70px;padding:calc(70px + clamp(20px,5vw,64px)) 0 clamp(44px,7vw,88px)}
+.open::before{content:"";position:absolute;background:var(--record) center/contain no-repeat;mix-blend-mode:var(--blend);filter:var(--fix);
+width:min(64vw,860px);aspect-ratio:1;right:max(-9vw,-130px);top:-26px}
+.open .in{position:relative}
+.lead{font-size:clamp(1.2rem,2.6vw,1.55rem);line-height:1.4;max-width:19em;margin:1.1rem 0 1.6rem;font-weight:500}
+.ticket{background:var(--surface);border:1px solid var(--ink);max-width:470px;padding:18px}
+.btn{display:flex;align-items:center;justify-content:center;min-height:60px;padding:8px 22px;margin:0 0 14px;max-width:none;background:var(--accent);color:var(--on-accent);
+font:700 1.1875rem/1.2 var(--head);text-decoration:none;text-align:center}
+a.btn:hover{background:var(--ink);color:var(--bg)}
+.btn.off{background:none;color:var(--ink);border:2px dashed var(--ink)}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:5px 18px;margin:0 0 12px;font-size:.9375rem}
+.facts dt{color:var(--muted)}
+.facts dd{margin:0;font-weight:600}
+.facts .sum{font:500 .8125rem/1.5 "JetBrains Mono",ui-monospace,monospace;overflow-wrap:anywhere}
+.ticket p.small{margin:0}
+
+/* Two columns, uneven on purpose */
+.two{display:grid;gap:34px 64px;align-items:center}
+.shot{border:1px solid var(--line);width:100%}
+.pile{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+.pile .shot:nth-child(2){margin-top:44px}
+
+/* Torn strip of the opposite paper */
+.band{position:relative;color:var(--band-ink);padding:clamp(72px,10vw,128px) 0;isolation:isolate;margin:10px 0}
+.band::before,.band::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--band);clip-path:polygon(0.0% 5px,1.5% 1px,2.7% 0px,5.1% 0px,6.5% 3px,7.8% 0px,9.0% 0px,10.7% 0px,12.8% 4px,14.4% 7px,15.4% 4px,17.4% 6px,19.1% 9px,20.4% 5px,21.9% 7px,23.4% 3px,25.4% 0px,26.6% 4px,28.5% 2px,30.1% 2px,31.3% 6px,32.9% 5px,34.0% 4px,36.3% 2px,37.0% 0px,38.8% 1px,40.6% 2px,42.7% 0px,43.7% 0px,45.4% 0px,46.7% 0px,48.3% 2px,50.4% 3px,51.1% 0px,53.4% 0px,54.4% 1px,55.9% 0px,57.4% 0px,59.8% 2px,61.2% 7px,62.0% 11px,64.5% 9px,65.5% 12px,67.3% 15px,68.5% 15px,70.3% 12px,71.8% 8px,73.3% 13px,74.5% 8px,76.8% 5px,77.9% 3px,80.2% 0px,81.0% 0px,82.4% 0px,84.6% 0px,85.5% 0px,87.2% 0px,88.7% 5px,90.9% 5px,92.7% 4px,93.5% 4px,94.8% 3px,96.6% 2px,98.8% 6px,100.0% 6px,100.0% calc(100% - 15px),98.3% calc(100% - 11px),97.1% calc(100% - 10px),95.8% calc(100% - 9px),93.6% calc(100% - 6px),91.9% calc(100% - 2px),90.6% calc(100% - 7px),89.0% calc(100% - 5px),87.3% calc(100% - 4px),86.1% calc(100% - 9px),84.4% calc(100% - 5px),82.8% calc(100% - 7px),80.9% calc(100% - 10px),79.4% calc(100% - 6px),78.0% calc(100% - 3px),76.4% calc(100% - 0px),75.4% calc(100% - 1px),73.7% calc(100% - 5px),71.8% calc(100% - 1px),70.7% calc(100% - 1px),68.4% calc(100% - 0px),67.7% calc(100% - 0px),65.4% calc(100% - 0px),64.3% calc(100% - 0px),62.5% calc(100% - 0px),61.3% calc(100% - 4px),58.9% calc(100% - 0px),58.1% calc(100% - 0px),55.9% calc(100% - 1px),55.1% calc(100% - 0px),53.2% calc(100% - 0px),51.1% calc(100% - 3px),50.0% calc(100% - 3px),48.8% calc(100% - 0px),47.0% calc(100% - 0px),45.7% calc(100% - 3px),44.1% calc(100% - 3px),42.5% calc(100% - 0px),41.0% calc(100% - 0px),39.5% calc(100% - 5px),37.2% calc(100% - 10px),36.2% calc(100% - 6px),34.5% calc(100% - 5px),32.4% calc(100% - 8px),31.7% calc(100% - 7px),30.1% calc(100% - 10px),28.3% calc(100% - 15px),27.0% calc(100% - 11px),25.5% calc(100% - 15px),23.2% calc(100% - 13px),22.0% calc(100% - 11px),20.6% calc(100% - 11px),19.0% calc(100% - 10px),17.0% calc(100% - 8px),16.0% calc(100% - 4px),13.8% calc(100% - 0px),12.5% calc(100% - 4px),11.2% calc(100% - 2px),9.8% calc(100% - 0px),8.3% calc(100% - 1px),6.7% calc(100% - 0px),4.3% calc(100% - 4px),2.9% calc(100% - 0px),1.3% calc(100% - 0px),0.0% calc(100% - 3px))}
+.band::before{background:var(--fibre);clip-path:polygon(0.0% 7px,1.2% 6px,2.6% 10px,5.1% 10px,6.3% 5px,7.4% 7px,9.6% 5px,11.2% 5px,12.2% 1px,14.1% 0px,15.7% 4px,17.1% 7px,18.4% 9px,20.5% 7px,21.8% 10px,23.2% 5px,24.8% 3px,26.3% 6px,28.5% 10px,29.6% 5px,30.8% 5px,33.2% 4px,34.5% 0px,36.0% 0px,37.2% 4px,38.6% 0px,40.1% 0px,42.2% 0px,43.7% 4px,45.5% 3px,47.0% 0px,48.5% 0px,49.6% 5px,51.7% 5px,52.9% 2px,55.2% 7px,56.5% 3px,57.5% 7px,58.9% 8px,61.1% 7px,62.8% 8px,63.9% 4px,65.7% 7px,67.1% 7px,68.8% 12px,70.6% 7px,71.8% 5px,73.4% 2px,74.6% 1px,76.2% 2px,77.7% 5px,80.0% 8px,81.5% 8px,83.1% 5px,84.1% 4px,85.8% 9px,87.9% 8px,89.2% 6px,91.0% 3px,91.7% 1px,93.4% 5px,95.8% 10px,96.4% 11px,98.1% 7px,100.0% 5px,100.0% calc(100% - 15px),98.8% calc(100% - 14px),97.3% calc(100% - 10px),95.8% calc(100% - 7px),93.6% calc(100% - 4px),91.7% calc(100% - 6px),90.7% calc(100% - 9px),88.8% calc(100% - 6px),87.8% calc(100% - 10px),85.5% calc(100% - 14px),84.3% calc(100% - 10px),82.8% calc(100% - 13px),81.0% calc(100% - 15px),79.6% calc(100% - 15px),78.1% calc(100% - 15px),76.4% calc(100% - 13px),75.4% calc(100% - 8px),73.0% calc(100% - 12px),71.6% calc(100% - 15px),70.0% calc(100% - 13px),68.4% calc(100% - 15px),67.7% calc(100% - 15px),65.7% calc(100% - 13px),63.6% calc(100% - 9px),62.3% calc(100% - 6px),60.5% calc(100% - 3px),59.3% calc(100% - 3px),57.4% calc(100% - 4px),56.4% calc(100% - 7px),54.3% calc(100% - 11px),53.3% calc(100% - 11px),51.7% calc(100% - 10px),50.4% calc(100% - 15px),48.7% calc(100% - 15px),46.6% calc(100% - 15px),45.2% calc(100% - 11px),43.3% calc(100% - 10px),42.2% calc(100% - 9px),40.8% calc(100% - 9px),39.3% calc(100% - 13px),37.3% calc(100% - 11px),36.1% calc(100% - 10px),34.8% calc(100% - 15px),32.8% calc(100% - 14px),31.6% calc(100% - 14px),29.2% calc(100% - 9px),28.2% calc(100% - 4px),26.5% calc(100% - 0px),24.9% calc(100% - 1px),23.4% calc(100% - 0px),21.4% calc(100% - 0px),20.6% calc(100% - 0px),18.9% calc(100% - 0px),17.2% calc(100% - 0px),15.2% calc(100% - 3px),14.4% calc(100% - 3px),12.7% calc(100% - 0px),11.3% calc(100% - 3px),9.6% calc(100% - 4px),7.8% calc(100% - 2px),6.4% calc(100% - 7px),4.3% calc(100% - 6px),3.2% calc(100% - 10px),1.4% calc(100% - 13px),0.0% calc(100% - 9px));inset:-5px 0}
+.band .small{color:var(--band-muted)}
+.band .shot{border-color:var(--band-line)}
+.lock{max-width:300px;margin:0 auto}
+.card{border-radius:22px;border:0;max-width:440px;margin:22px 0 8px}
+
+/* Widgets: a printed list */
+.list{margin:26px 0 0;border-top:3px solid var(--ink)}
+.list div{display:grid;grid-template-columns:minmax(8.5rem,1fr) 2fr;gap:4px 24px;padding:13px 0;border-bottom:1px solid var(--line)}
+.list dt{font:700 1.0625rem/1.4 var(--head)}
+.list dd{margin:0;color:var(--muted)}
+
+/* The same two folders, three papers */
+.papers{display:grid;gap:0;margin:28px 0 0;padding:0;list-style:none}
+.papers li{max-width:none;margin:0}
+.papers img{width:100%;border:1px solid var(--line)}
+.papers span{display:block;padding:9px 0 20px;font-weight:600}
+.wall{background:var(--covers) center/cover;aspect-ratio:1;width:100%;border:1px solid var(--line)}
+
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;position:relative;padding:0 0 18px 58px;margin:0}
+.steps li::before{content:counter(s);position:absolute;left:0;top:-7px;font:800 2.3rem/1.2 var(--head);color:var(--accent)}
+.steps strong{display:block}
+code{font:500 .875rem/1.6 "JetBrains Mono",ui-monospace,monospace;overflow-wrap:anywhere}
+pre{margin:0 0 1rem;padding:14px;background:var(--surface);border:1px solid var(--line);white-space:pre-wrap}
+.rule{border-top:3px solid var(--ink)}
+footer{border-top:1px solid var(--line);padding:24px 0 44px}
+footer nav{display:flex;flex-wrap:wrap;gap:0 24px;margin-left:-4px}
+footer nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
+
+@media(max-width:719px){
+.open::before{width:78vw;right:-42vw;top:48px}
+.lead{max-width:11em}
+}
+@media(min-width:720px){
+.two{grid-template-columns:5fr 6fr}
+.two.flip{grid-template-columns:6fr 5fr}
+.two.top-align{align-items:start}
+.papers{grid-template-columns:repeat(3,1fr);gap:18px}
+.list{display:grid;grid-template-columns:1fr 1fr;column-gap:48px}
+.list div{grid-template-columns:1fr;align-content:start}
+}
+@media(max-width:380px){.themes button{padding:0 10px}.list div{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(forced-colors:active){.themes button[aria-pressed=true]{outline:3px solid;outline-offset:-5px}}
