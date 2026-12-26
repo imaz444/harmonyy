@@ -1,0 +1,23 @@
+Harmonyy licence
+
+Copyright (c) 2026 the maker of Harmonyy. All rights reserved.
+
+Harmonyy is free to use, but it is not open source.
+
+You may
+- install and use Harmonyy on as many of your own devices as you like, at no cost;
+- share the link to Harmonyy's official download page.
+
+Without written permission you may not
+- sell, rent or sublicense Harmonyy, or publish copies of it somewhere else;
+- change Harmonyy, or publish something made from it;
+- take Harmonyy apart to get at its source code, except where the law allows this whatever a licence says;
+- use Harmonyy's name, icon or artwork for another product.
+
+Parts made by others
+Harmonyy contains libraries and fonts made by others. They keep their own licences, and nothing here limits the rights those
+licences give you. They are listed in THIRD-PARTY.txt, which is also inside the app file.
+
+No warranty
+Harmonyy is provided as it is, without any warranty. As far as the law allows, its maker is not liable for damage that comes
+from using it or from not being able to use it.
