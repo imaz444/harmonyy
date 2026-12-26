@@ -2,12 +2,12 @@
   "schema": 1,
   "versionName": "1.2.28",
   "versionCode": 36,
-  "released": null,
+  "released": "2026-12-26",
   "minSdk": 26,
   "apk": {
-    "url": null,
-    "size": null,
-    "sha256": null
+    "url": "https://github.com/imaz444/harmonyy/releases/download/v1.2.28/Harmonyy-1.2.28.apk",
+    "size": 46815700,
+    "sha256": "a23ddf2fb1dc7dc37c968b0e26caf6bc9969ead6e0bebce44f8659dd9eed0ff7"
   },
   "notes": [
     "Change the app icon to any Harmonyy cover, on dark, light or cream paper.",
