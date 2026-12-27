@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self';style-src 'self';img-src 'self';font-src 'self';connect-src 'self';base-uri 'none';form-action 'none'">
 <title>Harmonyy: Android music player for your own files</title>
-<meta name="description" content="Harmonyy plays the music files already on your Android phone, with folders, synced lyrics, widgets and three themes. Download the APK here.">
+<meta name="description" content="Harmonyy plays the music files on your Android phone and on your PC, with folders, synced lyrics, widgets and three themes. In English and Arabic.">
 <link rel="canonical" href="https://imaz444.github.io/harmonyy/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://imaz444.github.io/harmonyy/">
@@ -36,12 +36,12 @@
 <main id="main">
 <div class="open"><div class="in">
   <h1>Harmonyy</h1>
-  <p class="lead">An Android music player for the files already on your phone.</p>
+  <p class="lead">An Android music player for your own files, on your phone and on your PC. In English and Arabic.</p>
   <div class="ticket">
     <div id="release">
 <!-- release:start -->
-      <a class="btn" href="https://github.com/imaz444/harmonyy/releases/download/v1.2.28/Harmonyy-1.2.28.apk">Download APK</a>
-      <dl class="facts"><dt>Version</dt><dd>1.2.28</dd><dt>Needs</dt><dd>Android 8.0 or later</dd><dt>Size</dt><dd>47 MB</dd><dt>Released</dt><dd>26 December 2026</dd><dt>SHA-256</dt><dd class="sum">a23ddf2fb1dc7dc37c968b0e26caf6bc9969ead6e0bebce44f8659dd9eed0ff7</dd></dl>
+      <a class="btn" href="https://github.com/imaz444/harmonyy/releases/download/v1.2.37/Harmonyy-1.2.37.apk">Download APK</a>
+      <dl class="facts"><dt>Version</dt><dd>1.2.37</dd><dt>Needs</dt><dd>Android 8.0 or later</dd><dt>Size</dt><dd>48 MB</dd><dt>Released</dt><dd>27 December 2026</dd><dt>SHA-256</dt><dd class="sum">1b4e17452080276833dfb305e0d684dc358397febafe81e729aba311bd2734e9</dd></dl>
 <!-- release:end -->
     </div>
     <p class="small">Harmonyy is not on Google Play. <a href="#install">How to install it</a></p>
@@ -125,12 +125,35 @@
       <li>Play a song next, add it to the queue, or put it in a playlist.</li>
       <li>Set a sleep timer from 15 to 90 minutes.</li>
       <li>Change the speed and keep the pitch.</li>
+      <li>Set the equalizer, even out loud and quiet songs, and blend one song into the next.</li>
+      <li>Let mixes gather your most played, forgotten or newest songs.</li>
+      <li>Correct a song’s title, artist, album or cover.</li>
+      <li>Save everything except the music in one backup file and open it on another phone.</li>
       <li>Raise the volume inside the app, up to 300%, for quiet files.</li>
       <li>Swipe the cover to change songs.</li>
       <li>Damaged or missing files are skipped, and the app tells you which one.</li>
     </ul>
   </div>
   <img class="shot lock" src="img/player.webp" width="540" height="920" loading="lazy" alt="The player in the Dark theme: a torn record crossed with green paint, the song title, a progress line and playback buttons">
+</div></section>
+
+<section class="rule" id="pc"><div class="in two top-align">
+  <div>
+    <h2>Play the music on your PC</h2>
+    <p>Harmonyy for PC lets your phone play the songs on your Windows computer over your home Wi-Fi, in their original quality. They appear in your library with a small PC mark.</p>
+    <p>Going out? Choose <strong>Keep on this phone</strong> for a song, album, folder or playlist. Lyrics saved beside your songs come along.</p>
+    <a class="btn" href="https://github.com/imaz444/harmonyy/releases/download/v1.2.37/Harmonyy-PC-1.2.37-setup.exe">Download for Windows</a>
+    <dl class="facts"><dt>Version</dt><dd>1.2.37</dd><dt>Needs</dt><dd>Windows 10 or 11, 64-bit</dd><dt>Size</dt><dd>5 MB</dd><dt>SHA-256</dt><dd class="sum">ddb4243eb36f1d9203d7c72ef90cb48009aeeb9540c5ef30db3d6ac9a921cd94</dd></dl>
+  </div>
+  <div>
+    <h3>Set it up</h3>
+    <ol class="steps">
+      <li><strong>Install it on your PC.</strong> It is not code-signed, so Windows may warn about an unknown publisher. Choose More info, then Run anyway.</li>
+      <li><strong>Add your music folder</strong> in its window.</li>
+      <li><strong>Scan the code</strong> in that window with your phone’s camera. Both devices must be on the same Wi-Fi.</li>
+    </ol>
+    <p class="small">The PC must be on and awake. It closes to an icon beside the clock. It works only on your home network. WMA, APE and a few other formats are listed but can’t be played.</p>
+  </div>
 </div></section>
 
 <section class="rule" id="install"><div class="in two top-align">
@@ -163,13 +186,15 @@
     <p>Harmonyy does not upload your audio files. It has no account, no ads and no analytics.</p>
     <h3>What goes online</h3>
     <p>To find lyrics, the app sends the song title and artist to LRCLIB and, when needed, Genius. This happens when you open the player for a song without saved lyrics, when you save lyrics, or when you search. A search sends the text you type. Checking for updates asks this website for the newest version, only when you tap it. These services see your IP address.</p>
+    <h3>Your PC and your phone</h3>
+    <p>Songs from your PC travel only inside your home network, encrypted. The PC lets in only phones you connected, reads only the folders you chose, and can remove a phone at any time. Nothing goes through the internet.</p>
     <h3>This website</h3>
     <p>No cookies and no trackers. Your theme choice is kept in your own browser. GitHub hosts the page and the download, and sees your IP address as any web host does.</p>
   </div>
   <div>
     <h3>What stays on the phone</h3>
     <p>Lyrics, covers, favorites and playlists are saved on your phone. Android’s own backup may include them.</p>
-    <p>Listening history is also kept on the phone and is left out of backups. It is on by default. You can turn it off or clear it in Settings.</p>
+    <p>Listening history is also kept on the phone. Android’s backup leaves it out. A backup file you save yourself includes it unless you switch that off, and anyone who has that file can read it. It is on by default. You can turn it off or clear it in Settings.</p>
     <h3>What others can see</h3>
     <p>Anyone holding your phone can read lock-screen lyrics and widgets. If you turn on lyrics in the playback card, a connected car or headset may receive the line as the artist’s name.</p>
   </div>
@@ -177,12 +202,16 @@
 
 <section class="rule" id="new"><div class="in">
 <!-- notes:start -->
-  <h2 id="notes-title">New in 1.2.28</h2>
+  <h2 id="notes-title">New in 1.2.37</h2>
   <ul id="notes">
-    <li>Change the app icon to any Harmonyy cover, on dark, light or cream paper.</li>
-    <li>Four new widgets: record, clock and music, up next, and folder.</li>
-    <li>Optional always-on screen: the time and the current lyric line on a dim black page while music plays.</li>
-    <li>Favorite and shuffle buttons in Android&#39;s playback card.</li>
+    <li>Play the music on your PC over your home Wi-Fi, and keep songs on the phone for later.</li>
+    <li>Harmonyy in the car, with Android Auto.</li>
+    <li>Equalizer, even volume and crossfade.</li>
+    <li>New lyrics looks, and a studio to write, time and translate lyrics or share lines as a picture.</li>
+    <li>Mixes, playlist files, a duplicate finder and your year in music.</li>
+    <li>The whole app in Arabic, and layouts for tablets.</li>
+    <li>Correct song details and covers, and back up or move everything except the music.</li>
+    <li>Favorites, playlists and lyrics stay with a song when its file moves.</li>
   </ul>
 <!-- notes:end -->
 </div></section>
@@ -192,6 +221,7 @@
   <a href="#install">Install</a><a href="#privacy">Privacy</a>
   <a href="https://github.com/imaz444/harmonyy/releases">All versions</a>
   <a href="LICENSE.txt">Licence</a><a href="THIRD-PARTY.txt">Parts by others</a>
+  <a href="THIRD-PARTY-PC.txt">Parts by others (PC)</a>
   <a href="https://github.com/imaz444/harmonyy/issues">Report a problem</a>
 </nav></div></footer>
 </body>

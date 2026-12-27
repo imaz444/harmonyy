@@ -1,19 +1,23 @@
 {
   "schema": 1,
-  "versionName": "1.2.28",
-  "versionCode": 36,
-  "released": "2026-12-26",
+  "versionName": "1.2.37",
+  "versionCode": 45,
+  "released": "2026-12-27",
   "minSdk": 26,
   "apk": {
-    "url": "https://github.com/imaz444/harmonyy/releases/download/v1.2.28/Harmonyy-1.2.28.apk",
-    "size": 46815700,
-    "sha256": "a23ddf2fb1dc7dc37c968b0e26caf6bc9969ead6e0bebce44f8659dd9eed0ff7"
+    "url": "https://github.com/imaz444/harmonyy/releases/download/v1.2.37/Harmonyy-1.2.37.apk",
+    "size": 47647805,
+    "sha256": "1b4e17452080276833dfb305e0d684dc358397febafe81e729aba311bd2734e9"
   },
   "notes": [
-    "Change the app icon to any Harmonyy cover, on dark, light or cream paper.",
-    "Four new widgets: record, clock and music, up next, and folder.",
-    "Optional always-on screen: the time and the current lyric line on a dim black page while music plays.",
-    "Favorite and shuffle buttons in Android's playback card."
+    "Play the music on your PC over your home Wi-Fi, and keep songs on the phone for later.",
+    "Harmonyy in the car, with Android Auto.",
+    "Equalizer, even volume and crossfade.",
+    "New lyrics looks, and a studio to write, time and translate lyrics or share lines as a picture.",
+    "Mixes, playlist files, a duplicate finder and your year in music.",
+    "The whole app in Arabic, and layouts for tablets.",
+    "Correct song details and covers, and back up or move everything except the music.",
+    "Favorites, playlists and lyrics stay with a song when its file moves."
   ],
   "page": "https://imaz444.github.io/harmonyy/"
 }
